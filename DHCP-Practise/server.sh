@@ -1,12 +1,6 @@
 #!/usr/bin/env bash
 set -eux
 
-INT_IF=$(ip -o -4 addr show | awk '$4 ~ /^192\.168\.57\.10\// {print $2; exit}')
-INT_IF=${INT_IF:-eth2}
-
-EXT_IF=$(ip -o link show | awk -F': ' '$2 !~ /^(lo|eth0|'"$INT_IF"')$/ {print $2; exit}')
-EXT_IF=${EXT_IF:-eth1}
-
 apt-get update
 DEBIAN_FRONTEND=noninteractive apt-get install -y isc-dhcp-server || true
 
